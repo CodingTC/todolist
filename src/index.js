@@ -1,8 +1,10 @@
 import { Todo } from "./todo-item.js"
 import { projectsList } from "./todo-lists.js"
 import { createProject } from "./projects.js"
-
-console.log('hello world');
+import { subscribe } from "./pubsub.js"
+import { updateProjectsSidebarUI } from "./updateProjectsSidebarUI.js"
+import { updateProjectMainUI } from "./updateProjectMainUI.js"
+import "./styles.css"
 
 const aTodo = new Todo({
     title: "A todo",
@@ -13,20 +15,25 @@ const aTodo = new Todo({
 });
 
 console.log(aTodo);
-
 const allProjects = projectsList();
 
-const project = createProject("default");
+const project = createProject("Default");
+const newProj = createProject("newProj");
 
 allProjects.addProject(project);
-
-const newProj = createProject("new");
-
 allProjects.addProject(newProj);
 
-const defaultProj = allProjects.getProject("default");
+const defaultProj = allProjects.getProject("Default");
 
-console.log(defaultProj.getTodos());
+subscribe("project:todoAdded", (obj) => {
+    if(obj.projectName === "Default")
+    {
+        return;
+    }
+
+    defaultProj.addTodo(obj.todo);
+});
+
 
 defaultProj.addTodo(aTodo);
 
@@ -34,5 +41,8 @@ defaultProj.addTodo(aTodo);
 
 console.log(defaultProj.getTodos());
 
-//maybe use a pub sub for when adding any todo to a project,
-//you emit a signal to add that todo to the default project list
+console.log(allProjects.getAllProjects());
+
+updateProjectsSidebarUI(allProjects.getAllProjects());
+
+updateProjectMainUI(defaultProj);

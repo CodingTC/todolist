@@ -23,9 +23,15 @@ export function projectsList()
         return projectsList[name];
     }
 
+    function getAllProjects()
+    {
+        return Object.values(projectsList);
+    }
+
     return {
         addProject,
-        getProject
+        getProject,
+        getAllProjects,
     };
 }
  

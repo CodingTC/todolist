@@ -1,3 +1,6 @@
+import { publish } from "./pubsub.js"
+import { subscribe } from "./pubsub.js"
+
 export function createProject(name)
 {
     const todos = [];
@@ -6,6 +9,9 @@ export function createProject(name)
     function addTodo(todo)
     {
         todos.push(todo);
+        publish("project:todoAdded", { todo,
+            projectName
+        });
     }
 
     function getTodos()

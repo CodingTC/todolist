@@ -1,0 +1,196 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+:root
+{
+    font-size: 62.5%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+#root, #__next {
+  isolation: isolate;
+}
+
+/* remove list styles only when role="list" (must specify role="list" for 
+safari accessibility) */
+ol[role="list"], ul[role="list"] {
+  list-style: none;
+  padding-inline: 0;
+}
+
+/* end of reset */
+
+
+/* things I'll use in most projects */
+:root
+{
+    --main-color: #1111ff;
+    --main-color-dark: #0a0a7a;
+    --pure-white: #ffffff;
+    --text-blue: #60a5fa;
+    --text-gray: #d1d5db;
+    --main-color-sophisticated: #0000B0;
+    --main-color-dark-sophisticated: #030330; 
+    --main-background-gradient: linear-gradient(135deg, #000000 0%, var(--main-color-sophisticated) 50%, var(--main-color-dark-sophisticated) 100%); /* my main background gradient */
+    --my-font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+body
+{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--my-font-family);
+}
+
+other-useful-shit
+{ 
+    backdrop-filter: blur(1em); /* frosted glass effect */
+}
+
+.logo-div
+{
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--text-blue);
+    border-bottom: 1px solid var(--text-blue);
+}
+
+.logo
+{
+    padding: 0em .5em;
+}
+
+/* end of things I'll use in most projects */
+
+
+.container
+{
+    flex: 1;
+    display: flex;
+    background: var(--main-background-gradient);
+}
+
+.sidebar
+{
+    background: rgba(255, 255, 255, 0.04); /* small amount of var(--pure-white) increase readability */
+    flex: 1;    
+    border-right: 1px solid var(--text-blue);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-main-content
+{
+    flex: 1;
+    font-weight: bold;
+    color: var(--text-blue);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2em;
+}
+
+.main-content
+{
+    flex: 4;
+}
+
+.projects-header
+{
+    font-size: 3rem;
+    margin-bottom: .8em;
+}
+
+.projects
+{
+    align-self: flex-start;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.project-button
+{
+    color: var(--pure-white);
+    background: none;
+    border: none;
+    
+    font-size: 2rem;
+    margin-bottom: .4em;
+
+    width: 100%;
+    display: flex;
+}
+
+
+.project-button:hover
+{
+    cursor: pointer;
+}
+
+.main-content
+{
+    padding: 5em 5em 0 5em;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-cur-proj-header
+{
+    color: var(--pure-white);
+    font-size: 4rem;
+    margin-bottom: 1em;
+}
+
+.todo-box
+{
+    margin-right: 1em;
+}
+
+.todo-text
+{
+    font-size: 2rem;
+    color: var(--pure-white);
+}
